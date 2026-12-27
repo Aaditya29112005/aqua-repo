@@ -72,10 +72,10 @@ nav.main{display:flex;gap:28px;font-weight:600}nav.main a{text-decoration:none;c
 .ticks{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:32px;font-weight:600;font-size:15px}
 .ticks span{display:flex;align-items:center;gap:8px}.ticks svg{color:var(--blue)}
 .hvis{display:flex;flex-direction:column;gap:14px}
-.collage{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;align-items:stretch}
+.collage{position:relative;display:grid;grid-template-columns:minmax(0,1.19fr) minmax(0,1fr);gap:14px;align-items:start}
+.collage .stack{display:grid;gap:14px}
 .collage .c{position:relative;border-radius:var(--r);overflow:hidden;background:var(--sky2);box-shadow:0 30px 60px -36px #0a3d7a}
-.collage .c img,.collage .c video{width:100%;height:100%;object-fit:cover}
-.collage .c1 img{object-position:50% 45%}.collage .c3 img{object-position:50% 20%}
+.collage .c img{width:100%;height:auto}.collage .c video{width:100%;height:100%;object-fit:cover}
 .collage .c2{aspect-ratio:478/850;background:#0d2238}.collage .c2 video{object-fit:cover}
 .collage .tag{position:absolute;left:10px;bottom:10px;background:#ffffffeb;backdrop-filter:blur(6px);border-radius:10px;padding:5px 10px;font-size:12px;font-weight:700}
 .floats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -104,7 +104,7 @@ nav.main{display:flex;gap:28px;font-weight:600}nav.main a{text-decoration:none;c
     </div>
   </div>
   <div class="hvis"><div class="collage" id="collage">
-    <div class="c c1"><img src="photos/outdoor-plant-blue.webp" alt="Blue pressure sand and carbon filter plant installed at a housing society" fetchpriority="high"><span class="tag">Filtration plant, housing society</span></div>
+    <div class="stack"><div class="c c1"><img src="photos/outdoor-plant-blue.webp" alt="Blue pressure sand and carbon filter plant installed at a housing society" width="1400" height="1050" fetchpriority="high"><span class="tag">Filtration plant, housing society</span></div><div class="c c3"><img src="photos/dm-cation-anion.webp" alt="DM plant with cation and anion vessels and control panel" width="1072" height="800"><span class="tag">DM plant</span></div></div>
     <div class="c c2"><video src="photos/plant-video.mp4" poster="photos/plant-video-poster.webp" autoplay muted loop playsinline aria-label="Video of an activated carbon filter at a client site"></video><span class="live">On site</span><span class="tag">Activated carbon filter, client site</span></div>
     </div>
     <div class="floats"><div class="float f1"><span class="dot"><svg class="i" viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l5 3V9l5 3V5h4v16"/></svg></span><span><b>Made in our unit</b>Vessels, skids, panels</span></div>
@@ -138,9 +138,9 @@ nav.main{display:flex;gap:28px;font-weight:600}nav.main a{text-decoration:none;c
 .pc:hover{transform:translateY(-6px);box-shadow:0 30px 50px -30px #0a3d7a88}
 .pc[hidden]{display:none}
 .pc .ph{position:relative;aspect-ratio:4/3;background:#fff;display:grid;place-items:center;overflow:hidden;cursor:pointer;border:0;padding:16px;width:100%}
-.pc .ph.real{padding:0}.pc .ph.real img{width:100%;height:100%;object-fit:cover}
-.pc .ph img{max-height:100%;object-fit:contain;transition:transform .6s}
-.pc:hover .ph img{transform:scale(1.06)}
+.pc .ph.real{background:var(--sky)}
+.pc .ph img{width:100%;height:100%;object-fit:contain;transition:transform .6s}
+.pc:hover .ph img{transform:scale(1.03)}
 .pc .cap{position:absolute;top:12px;left:12px;background:var(--sky);color:var(--deep);font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px}
 .pc .bd{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1;border-top:1px solid var(--line)}
 .pc .cat{font-size:13px;font-weight:700;color:var(--blue)}
@@ -180,10 +180,9 @@ dialog::backdrop{background:#0d2238aa;backdrop-filter:blur(4px)}
 <style>
 .spot{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:60px;align-items:center;padding-block:46px}
 .spot.flip .pics{order:2}
-.pics{position:relative;display:grid;grid-template-columns:1.3fr 1fr;gap:14px;align-items:end}
+.pics{position:relative;display:grid;grid-template-columns:1.3fr 1fr;gap:14px;align-items:center}
 .pics .p{border-radius:var(--r);overflow:hidden;background:var(--sky2)}
-.pics .p img{width:100%;height:100%;object-fit:cover}
-.pics .p1{aspect-ratio:3/4}.pics .p2{aspect-ratio:3/4;margin-bottom:40px}
+.pics .p img{width:100%;height:auto}
 .spot ul{list-style:none;padding:0;margin:20px 0 26px;display:grid;gap:12px}
 .spot li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;color:var(--mute)}
 .spot li svg{color:#fff;background:var(--blue);border-radius:50%;padding:4px;width:24px;height:24px;margin-top:1px}
@@ -244,15 +243,15 @@ dialog::backdrop{background:#0d2238aa;backdrop-filter:blur(4px)}
 <style>
 .srv{background:var(--sky)}
 .srv .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:start}
-.srv .photo{position:sticky;top:110px;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5}
-.srv .photo img{width:100%;height:100%;object-fit:cover}
+.srv .photo{position:sticky;top:110px;border-radius:var(--r);overflow:hidden}
+.srv .photo img{width:100%;height:auto}
 .srv .photo .tag{position:absolute;left:16px;bottom:16px;right:16px;background:#fff;border-radius:16px;padding:14px 16px;font-weight:600}
 .svl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:30px}
 .sv{background:#fff;border-radius:18px;padding:24px;border:1px solid var(--line);transition:transform .3s,box-shadow .3s}
 .sv:hover{transform:translateY(-4px);box-shadow:0 24px 40px -28px #0a3d7a88}
 .sv .ic{width:48px;height:48px;border-radius:14px;background:var(--sky);color:var(--blue);display:grid;place-items:center;margin-bottom:14px}
 .sv h3{font-size:18px}.sv p{color:var(--mute);margin:0;font-size:15px}
-@media(max-width:900px){.srv .wrap{grid-template-columns:minmax(0,1fr)}.srv .photo{position:relative;top:0;aspect-ratio:4/3}}
+@media(max-width:900px){.srv .wrap{grid-template-columns:minmax(0,1fr)}.srv .photo{position:relative;top:0}}
 @media(max-width:540px){.svl{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="sec srv" id="services"><div class="wrap">
@@ -266,9 +265,8 @@ dialog::backdrop{background:#0d2238aa;backdrop-filter:blur(4px)}
 
 <style>
 .why .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
-.wpics{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.wpics img{border-radius:var(--r);width:100%;height:100%;object-fit:cover;aspect-ratio:3/4}
-.wpics img:last-child{margin-top:50px}
+.wpics{display:grid;grid-template-columns:1fr 1.25fr;gap:14px;align-items:center}
+.wpics img{border-radius:var(--r);width:100%;height:auto}
 .wl{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:20px}
 .wl li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px}
 .wl .ck{width:44px;height:44px;border-radius:14px;background:var(--blue);color:#fff;display:grid;place-items:center}
@@ -302,7 +300,7 @@ dialog::backdrop{background:#0d2238aa;backdrop-filter:blur(4px)}
 .oc .ic{width:48px;height:48px;border-radius:14px;background:var(--sky);color:var(--blue);display:grid;place-items:center}
 .oc b{display:block}.oc a{color:var(--mute);text-decoration:none}.oc a:hover{color:var(--blue)}
 .vis{margin-top:14px;border-radius:18px;overflow:hidden;position:relative}
-.vis img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.vis img{width:100%;height:auto}
 .vis span{position:absolute;left:12px;bottom:12px;background:#fff;border-radius:12px;padding:8px 12px;font-weight:600;font-size:14px}
 form{background:#fff;border:1px solid var(--line);border-radius:24px;padding:32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;box-shadow:0 40px 70px -50px #0a3d7a;align-self:start;position:sticky;top:100px}
 form h3{grid-column:1/-1;font-size:26px;margin:0}
@@ -510,7 +508,7 @@ else{
   ScrollTrigger.batch('.pc',{start:'top 92%',once:true,onEnter:b=>gsap.from(b,{y:50,autoAlpha:0,duration:.8,stagger:.07,ease:'power3.out',clearProps:'transform,opacity,visibility'})});
   $$('.spot').forEach(s=>{
     gsap.from(s.querySelectorAll('.p'),{clipPath:'inset(0 0 100% 0 round 22px)',duration:1.3,stagger:.15,ease:'power4.inOut',scrollTrigger:{trigger:s,start:'top 78%'}});
-    gsap.fromTo(s.querySelector('.p2'),{y:40},{y:-40,ease:'none',scrollTrigger:{trigger:s,start:'top bottom',end:'bottom top',scrub:true}});
+    gsap.fromTo(s.querySelector('.p2'),{y:20},{y:-20,ease:'none',scrollTrigger:{trigger:s,start:'top bottom',end:'bottom top',scrub:true}});
     gsap.from(s.querySelectorAll('.kick,h3,.lead,li,.pill,.cta'),{y:26,autoAlpha:0,duration:.8,stagger:.06,ease:'power3.out',scrollTrigger:{trigger:s,start:'top 75%'}});
   });
   ScrollTrigger.batch('.gi',{start:'top 94%',once:true,onEnter:b=>gsap.from(b,{y:40,autoAlpha:0,scale:.96,duration:.8,stagger:.06,ease:'power3.out',clearProps:'transform,opacity,visibility'})});
