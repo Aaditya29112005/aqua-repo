@@ -181,15 +181,18 @@ dialog::backdrop{background:#0d2238aa;backdrop-filter:blur(4px)}
 
 <style>
 .spot{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:60px;align-items:center;padding-block:46px}
-.spot.flip .pics{order:2}
-.pics{position:relative;display:grid;grid-template-columns:1.3fr 1fr;gap:14px;align-items:center}
-.pics .p{border-radius:var(--r);overflow:hidden;background:var(--sky2)}
-.pics .p img{width:100%;height:auto}
+
+.prow{display:flex;gap:16px;margin:0 auto;width:100%}
+.prow figure{margin:0;min-width:0;border-radius:var(--r);overflow:hidden;background:#fff;box-shadow:0 24px 50px -34px #0a3d7a;cursor:zoom-in}
+.prow img{display:block;width:100%;height:auto}
+.prow figcaption{padding:10px 14px;font-weight:600;font-size:14px;color:var(--ink)}
+@media(max-width:640px){.prow{flex-direction:column;max-width:none!important}.prow figure{flex:none!important}}
 .spot ul{list-style:none;padding:0;margin:20px 0 26px;display:grid;gap:12px}
 .spot li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;color:var(--mute)}
 .spot li svg{color:#fff;background:var(--blue);border-radius:50%;padding:4px;width:24px;height:24px;margin-top:1px}
 .spot .pill{display:inline-block;background:var(--sky);color:var(--deep);font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px;margin-right:6px;margin-bottom:6px}
-@media(max-width:900px){.spot{grid-template-columns:minmax(0,1fr);gap:30px;padding-block:30px}.spot.flip .pics{order:0}}
+.spot{display:block!important}.spot .txt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 48px;margin-top:30px;align-items:start}
+@media(max-width:900px){.spot .txt{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="sec" id="machines" style="padding-bottom:40px"><div class="wrap">
   <div class="head" style="margin-bottom:10px"><div><div class="kick">Machines in focus</div><h2>Engineered on paper. Proven on site.</h2><p class="lead">Real plants we have built and serviced. Every one is sized to the site's raw water and daily demand.</p></div></div>
@@ -262,7 +265,9 @@ dialog::backdrop{background:#0d2238aa;backdrop-filter:blur(4px)}
 </div></section>
 
 <style>
-.why .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.why .wrap{display:block}
+.why .wtxt{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px 56px;margin-top:40px;align-items:start}
+@media(max-width:900px){.why .wtxt{grid-template-columns:minmax(0,1fr)}}
 .wpics{display:grid;grid-template-columns:1fr 1.25fr;gap:14px;align-items:center}
 .wpics img{border-radius:var(--r);width:100%;height:auto}
 .wl{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:20px}
@@ -274,12 +279,12 @@ dialog::backdrop{background:#0d2238aa;backdrop-filter:blur(4px)}
 @media(max-width:900px){.why .wrap{grid-template-columns:minmax(0,1fr);gap:36px}}
 </style>
 <section class="sec why"><div class="wrap">
-  <div class="wpics"><img src="photos/team-at-plant.webp" alt="Our team at a client's treatment plant" loading="lazy"><img src="photos/frp-softeners.webp" alt="FRP softener vessels with multiport valves" loading="lazy"></div>
-  <div>
-    <div class="kick">Why us</div><h2>Why plants keep running with us.</h2>
-    <ul class="wl" id="wl"></ul>
+  <div id="wprow"></div>
+  <div class="wtxt">
+    <div><div class="kick">Why us</div><h2>Why plants keep running with us.</h2>
+    </div><div><ul class="wl" id="wl"></ul>
     <div class="inds"><span>Housing societies</span><span>Hotels and restaurants</span><span>Hospitals</span><span>Schools and offices</span><span>Factories</span><span>Process industries</span></div>
-  </div>
+  </div></div>
 </div></section>
 
 <style>
@@ -426,7 +431,11 @@ const SP=[
  {k:'Softening and DM',h:'Softeners and demineralisation plants',t:'Hard water scales boilers, pipes and machines. Our softeners and DM plants deliver soft or mineral-free water for homes, hotels and process lines.',a:'photos/dm-cation-anion.webp',aa:'DM plant with cation and anion columns',b:'photos/frp-softeners.webp',ba:'Twin FRP softeners with multiport valves',l:['DM plants from 200 LPH to 15,000 LPH','Two-bed and mixed-bed configurations','Softeners sized after water analysis, with AMC'],pills:['Softener','DM plant','Mixed bed']},
  {k:'Reverse osmosis',h:'RO plants, from kitchen to industry',t:'Skid-mounted RO plants with high-pressure pumps and membrane housings, built in our unit and commissioned by our engineers.',a:'photos/ro-membranes.webp',aa:'RO membrane housings on a skid',b:'photos/ro-skid-frp.webp',ba:'Commercial RO skid beside FRP pre-treatment vessels',l:['Commercial RO removes 95% to 99% of dissolved salts','Domestic RO removes 90% to 95%','Custom industrial designs with consultancy'],pills:['Domestic RO','Commercial RO','Industrial RO']}
 ];
-$('#spots').innerHTML=SP.map((s,i)=>`<div class="spot${i%2?' flip':''}"><div class="pics"><div class="p p1"><img src="${s.a}" alt="${s.aa}" loading="lazy"></div><div class="p p2"><img src="${s.b}" alt="${s.ba}" loading="lazy"></div></div><div><div class="kick">${s.k}</div><h3 style="font-size:clamp(26px,3vw,34px)">${s.h}</h3><p class="lead">${s.t}</p><ul>${s.l.map(x=>`<li>${ok()}<span>${x}</span></li>`).join('')}</ul><div>${s.pills.map(x=>`<span class="pill">${x}</span>`).join('')}</div><div class="cta" style="margin-top:22px"><a class="btn b-red" href="#contact">Get a quote</a><a class="btn b-line" href="#products">See products</a></div></div></div>`).join('');
+const AR={'photos/acf-green.webp':.75,'photos/plant-filters-blue.webp':.75,'photos/dm-cation-anion.webp':1.34,'photos/frp-softeners.webp':1.777,'photos/ro-membranes.webp':1.333,'photos/ro-skid-frp.webp':1.777,'photos/team-at-plant.webp':.562,'photos/outdoor-plant-blue.webp':1.333};
+const prow=(items,h=520)=>{const sum=items.reduce((t,[src])=>t+AR[src],0);return `<div class="prow" style="max-width:${Math.round(sum*h+16*(items.length-1))}px">${items.map(([src,alt])=>`<figure style="flex:${AR[src]} 1 0"><img src="${src}" alt="${alt}" loading="lazy"><figcaption>${alt}</figcaption></figure>`).join('')}</div>`};
+$('#spots').innerHTML=SP.map(s=>`<div class="spot">${prow([[s.a,s.aa],[s.b,s.ba]])}<div class="txt"><div><div class="kick">${s.k}</div><h3 style="font-size:clamp(26px,3vw,34px)">${s.h}</h3><p class="lead">${s.t}</p><div>${s.pills.map(x=>`<span class="pill">${x}</span>`).join('')}</div></div><div><ul>${s.l.map(x=>`<li>${ok()}<span>${x}</span></li>`).join('')}</ul><div class="cta"><a class="btn b-red" href="#contact">Get a quote</a><a class="btn b-line" href="#products">See products</a></div></div></div></div>`).join('');
+$('#wprow').innerHTML=prow([['photos/team-at-plant.webp','Our team at a client treatment plant'],['photos/frp-softeners.webp','FRP softeners with multiport valves'],['photos/outdoor-plant-blue.webp','Filtration plant at a housing society']],460);
+document.addEventListener('click',e=>{const f=e.target.closest('.prow figure');if(!f)return;const src=f.querySelector('img').getAttribute('src');const i=G.findIndex(g=>g[0]==src);if(i>-1){show(i);lb.classList.add('on');$('#lx').focus()}});
 
 /* ---------- gallery ---------- */
 const G=[
@@ -497,22 +506,21 @@ else{
   const up=(t,o={})=>gsap.utils.toArray(t).forEach(el=>gsap.from(el,{y:36,autoAlpha:0,duration:.9,ease:'power3.out',...o,scrollTrigger:{trigger:el,start:'top 88%'}}));
   const tl=gsap.timeline({defaults:{ease:'expo.out'}});
   tl.from('.hero .kick,.hero h1,.hero p,.hero .cta,.hero .ticks',{y:40,autoAlpha:0,duration:1.1,stagger:.09})
-    .from('.collage .c',{clipPath:'inset(100% 0 0 0 round 22px)',duration:1.3,stagger:.12,ease:'power4.inOut'},.1)
+    .from('.collage .c',{y:30,autoAlpha:0,duration:1.1,stagger:.12},.1)
     .from('.float',{y:20,scale:.85,autoAlpha:0,duration:.8,stagger:.12,ease:'back.out(1.8)'},'-=.5');
   $$('.st [data-n]').forEach(b=>{const n=+b.dataset.n,o={v:0};gsap.to(o,{v:n,duration:1.6,ease:'power2.out',scrollTrigger:{trigger:b,start:'top 92%'},onUpdate:()=>b.textContent=Math.round(o.v)+(o.v>=n?(b.dataset.s||''):'')})});
   up('.head');
   ScrollTrigger.batch('.pc',{start:'top 92%',once:true,onEnter:b=>gsap.from(b,{y:50,autoAlpha:0,duration:.8,stagger:.07,ease:'power3.out',clearProps:'transform,opacity,visibility'})});
   $$('.spot').forEach(s=>{
-    gsap.from(s.querySelectorAll('.p'),{clipPath:'inset(0 0 100% 0 round 22px)',duration:1.3,stagger:.15,ease:'power4.inOut',scrollTrigger:{trigger:s,start:'top 78%'}});
-    gsap.fromTo(s.querySelector('.p2'),{y:20},{y:-20,ease:'none',scrollTrigger:{trigger:s,start:'top bottom',end:'bottom top',scrub:true}});
+    gsap.from(s.querySelectorAll('.prow figure'),{y:40,autoAlpha:0,duration:1,stagger:.12,ease:'power3.out',scrollTrigger:{trigger:s,start:'top 80%'}});
     gsap.from(s.querySelectorAll('.kick,h3,.lead,li,.pill,.cta'),{y:26,autoAlpha:0,duration:.8,stagger:.06,ease:'power3.out',scrollTrigger:{trigger:s,start:'top 75%'}});
   });
   ScrollTrigger.batch('.gi',{start:'top 94%',once:true,onEnter:b=>gsap.from(b,{y:40,autoAlpha:0,scale:.96,duration:.8,stagger:.06,ease:'power3.out',clearProps:'transform,opacity,visibility'})});
   ScrollTrigger.create({trigger:'#steps',start:'top 72%',end:'bottom 50%',scrub:.6,onUpdate:s=>{pbar.style.setProperty('--p',s.progress);sps.forEach((el,i)=>el.classList.toggle('on',s.progress>=i/(sps.length-1)-.02))}});
   gsap.from('.sp',{y:30,autoAlpha:0,stagger:.08,duration:.8,scrollTrigger:{trigger:'#steps',start:'top 82%'}});
-  gsap.from('.srv .photo',{clipPath:'inset(10% 10% 10% 10% round 22px)',autoAlpha:0,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:'.srv',start:'top 75%'}});
+  gsap.from('.srv .photo',{y:40,autoAlpha:0,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:'.srv',start:'top 75%'}});
   ScrollTrigger.batch('.sv',{start:'top 92%',once:true,onEnter:b=>gsap.from(b,{y:30,autoAlpha:0,duration:.7,stagger:.07,clearProps:'transform,opacity,visibility'})});
-  gsap.from('.wpics img',{y:60,autoAlpha:0,duration:1.1,stagger:.15,ease:'expo.out',scrollTrigger:{trigger:'.wpics',start:'top 80%'}});
+  gsap.from('#wprow figure',{y:40,autoAlpha:0,duration:1,stagger:.12,ease:'power3.out',scrollTrigger:{trigger:'#wprow',start:'top 85%'}});
   gsap.from('.wl li,.inds span',{x:30,autoAlpha:0,duration:.7,stagger:.05,scrollTrigger:{trigger:'#wl',start:'top 85%'}});
   const loop=gsap.to('#m1',{xPercent:-50,duration:40,ease:'none',repeat:-1});
   ScrollTrigger.create({trigger:'.marq',start:'top bottom',end:'bottom top',onUpdate:s=>{loop.timeScale(1+Math.min(2,Math.abs(s.getVelocity()/600)));gsap.to(loop,{timeScale:1,duration:1,overwrite:true})}});
