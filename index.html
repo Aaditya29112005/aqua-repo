@@ -74,16 +74,17 @@ nav.main{display:flex;gap:28px;font-weight:600}nav.main a{text-decoration:none;c
 .hvis{display:flex;flex-direction:column;gap:14px}
 .collage{position:relative;display:grid;grid-template-columns:minmax(0,1.19fr) minmax(0,1fr);gap:14px;align-items:start}
 .collage .stack{display:grid;gap:14px}
-.collage .c{position:relative;border-radius:var(--r);overflow:hidden;background:var(--sky2);box-shadow:0 30px 60px -36px #0a3d7a}
-.collage .c img{width:100%;height:auto}.collage .c video{width:100%;height:100%;object-fit:cover}
-.collage .c2{aspect-ratio:478/850;background:#0d2238}.collage .c2 video{object-fit:cover}
-.collage .tag{position:absolute;left:10px;bottom:10px;background:#ffffffeb;backdrop-filter:blur(6px);border-radius:10px;padding:5px 10px;font-size:12px;font-weight:700}
+.collage .c{position:relative;border-radius:var(--r);overflow:hidden;background:#fff;box-shadow:0 30px 60px -36px #0a3d7a;border:1px solid var(--line)}
+.collage .c2{overflow:visible}.collage .c2 .vwrap{border-radius:var(--r) var(--r) 0 0;overflow:hidden;aspect-ratio:478/850;background:#0d2238}
+.collage .c img{width:100%;height:auto;display:block}
+.collage .c2 video{display:block;width:100%;height:100%;object-fit:cover}
+.collage .tag{display:block;padding:8px 12px;font-size:12.5px;font-weight:700;background:#fff;color:var(--ink)}
 .floats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .float{background:#fff;border-radius:16px;padding:12px 16px;box-shadow:0 20px 40px -24px #0a3d7a88;border:1px solid var(--line);display:flex;gap:12px;align-items:center;font-size:14px;line-height:1.3}
 .float b{display:block;font:800 15px Manrope,sans-serif}
 .float .dot{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--sky);color:var(--blue);flex:none}
 
-.live{position:absolute;top:12px;left:12px;background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;display:flex;align-items:center;gap:6px}.live::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;animation:pulse 1.4s infinite}
+.live{position:absolute;top:-12px;left:12px;z-index:2;background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;display:flex;align-items:center;gap:6px}.live::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;animation:pulse 1.4s infinite}
 @keyframes pulse{50%{opacity:.25}}
 @media(max-width:940px){.hero .wrap{grid-template-columns:minmax(0,1fr);padding-block:40px 70px}}
 @media(max-width:560px){.collage{gap:10px}.floats{gap:10px}.float{font-size:12px;padding:10px;gap:8px}.float b{font-size:13px}.float .dot{width:32px;height:32px}}
@@ -106,7 +107,7 @@ nav.main{display:flex;gap:28px;font-weight:600}nav.main a{text-decoration:none;c
   </div>
   <div class="hvis"><div class="collage" id="collage">
     <div class="stack"><div class="c c1"><img src="photos/outdoor-plant-blue.webp" alt="Blue pressure sand and carbon filter plant installed at a housing society" width="1400" height="1050" fetchpriority="high"><span class="tag">Filtration plant, housing society</span></div><div class="c c3"><img src="photos/dm-cation-anion.webp" alt="DM plant with cation and anion vessels and control panel" width="1072" height="800"><span class="tag">DM plant</span></div></div>
-    <div class="c c2"><video src="photos/plant-video.mp4" poster="photos/plant-video-poster.webp" autoplay muted loop playsinline aria-label="Video of an activated carbon filter at a client site"></video><span class="live">On site</span><span class="tag">Activated carbon filter, client site</span></div>
+    <div class="c c2"><span class="live">On site video</span><div class="vwrap"><video src="photos/plant-video.mp4" poster="photos/plant-video-poster.webp" autoplay muted loop playsinline aria-label="Video of an activated carbon filter at a client site"></video></div><span class="tag">Activated carbon filter, client site</span></div>
     </div>
     <div class="floats"><div class="float f1"><span class="dot"><svg class="i" viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l5 3V9l5 3V5h4v16"/></svg></span><span><b>Made in our unit</b>Vessels, skids, panels</span></div>
     <div class="float f2"><span class="dot"><svg class="i" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></span><span><b>Service and AMC</b>After installation too</span></div></div>
@@ -134,15 +135,15 @@ nav.main{display:flex;gap:28px;font-weight:600}nav.main a{text-decoration:none;c
 .tabs button{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:600 15px Figtree,sans-serif;cursor:pointer;transition:all .2s}
 .tabs button:hover{border-color:var(--blue)}
 .tabs button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
-.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:24px}
 .pc{background:#fff;border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line);transition:transform .35s,box-shadow .35s}
 .pc:hover{transform:translateY(-6px);box-shadow:0 30px 50px -30px #0a3d7a88}
 .pc[hidden]{display:none}
-.pc .ph{position:relative;aspect-ratio:4/3;background:#fff;display:grid;place-items:center;overflow:hidden;cursor:pointer;border:0;padding:16px;width:100%}
+.pc .ph{position:relative;aspect-ratio:5/4;background:#fff;display:block;overflow:hidden;cursor:zoom-in;border:0;padding:0;width:100%}
 .pc .ph.real{background:var(--sky)}
-.pc .ph img{position:absolute;top:14px;left:14px;width:calc(100% - 28px);height:calc(100% - 28px);max-width:none;object-fit:contain;transition:transform .6s}
-.pc:hover .ph img{transform:scale(1.03)}
-.pc .cap{position:absolute;top:12px;left:12px;background:var(--sky);color:var(--deep);font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px}
+.pc .ph img{position:absolute;top:10px;left:10px;width:calc(100% - 20px);height:calc(100% - 20px);max-width:none;object-fit:contain;transition:transform .6s}
+
+.pc .cap{align-self:flex-start;background:var(--sky);color:var(--deep);font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
 .pc .bd{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1;border-top:1px solid var(--line)}
 .pc .cat{font-size:13px;font-weight:700;color:var(--blue)}
 .pc h3{font-size:19px;margin:0}
@@ -153,7 +154,7 @@ nav.main{display:flex;gap:28px;font-weight:600}nav.main a{text-decoration:none;c
 .pc .acts a{width:42px;background:#1fae59;color:#fff}
 .more{margin-top:34px;background:#fff;border-radius:var(--r);border:1px solid var(--line);padding:22px 24px;display:flex;align-items:center;gap:16px 24px;flex-wrap:wrap}
 .more b{font:800 17px Manrope,sans-serif}
-@media(max-width:600px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pc .ph{padding:8px}.pc .bd{padding:12px 12px 14px;gap:4px}.pc h3{font-size:15px}.pc .cat{font-size:12px}.pc p{display:none}.pc .acts{padding-top:8px;gap:6px}.pc .acts button{font-size:13px;min-height:40px}.pc .acts a{width:40px;min-height:40px;flex:none}.pc .cap{font-size:10px;padding:3px 7px;top:8px;left:8px}}
+@media(max-width:600px){.pgrid{grid-template-columns:minmax(0,1fr);gap:16px}.pc .bd{padding:14px 16px 16px}}
 .more span{background:var(--sky);color:var(--deep);font-weight:600;font-size:14px;padding:8px 14px;border-radius:999px}
 </style>
 <section class="sec prod" id="products"><div class="wrap">
@@ -198,16 +199,13 @@ dialog::backdrop{background:#0d2238aa;backdrop-filter:blur(4px)}
 <style>
 .gal{background:var(--sky)}
 .mason{columns:3 300px;column-gap:16px}
-.gi.extra{display:none}.mason.all .gi.extra{display:block}
-.gmore{display:flex;justify-content:center;margin-top:24px}
-@media(max-width:600px){.mason{columns:2;column-gap:10px}.gi{margin-bottom:10px;border-radius:14px}.gi figcaption{font-size:12px;padding:20px 10px 8px}}
+@media(max-width:600px){.mason{columns:2;column-gap:10px}.gi{margin-bottom:10px;border-radius:14px}.gi figcaption{font-size:12px;padding:8px 10px}}
 .gi{break-inside:avoid;margin:0 0 16px;position:relative;border-radius:18px;overflow:hidden;cursor:zoom-in;background:var(--sky2);display:block;width:100%;border:0;padding:0}
-.gi img,.gi video{width:100%;height:auto;transition:transform .7s}
+.gi .gw{overflow:hidden}.gi img,.gi video{display:block;width:100%;height:auto;transition:transform .7s}
 .gi video{aspect-ratio:478/850;object-fit:contain;background:#0d2238}
-.gi:hover img{transform:scale(1.05)}
-.gi figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 14px 12px;background:linear-gradient(0deg,#0d2238cc,#0d223800);color:#fff;font-weight:600;font-size:14px;text-align:left;opacity:0;transform:translateY(8px);transition:all .35s}
-.gi:hover figcaption,.gi:focus-visible figcaption{opacity:1;transform:none}
-@media(hover:none){.gi figcaption{opacity:1;transform:none}}
+
+.gi{background:#fff;border:1px solid var(--line)}
+.gi figcaption{display:block;padding:10px 12px;color:var(--ink);font-weight:600;font-size:14px;text-align:left;background:#fff}
 .lb{position:fixed;inset:0;z-index:100;background:#0d2238ee;display:none;align-items:center;justify-content:center;padding:20px}
 .lb.on{display:flex}
 .lb figure{margin:0;max-width:min(1100px,100%);max-height:100%;display:flex;flex-direction:column;align-items:center;gap:12px}
@@ -221,7 +219,6 @@ dialog::backdrop{background:#0d2238aa;backdrop-filter:blur(4px)}
 <section class="sec gal" id="gallery"><div class="wrap">
   <div class="head"><div><div class="kick">Our work</div><h2>Straight from our project sites.</h2><p class="lead">No stock photos. These are plants, panels and vessels our team has installed and maintains.</p></div></div>
   <div class="mason" id="mason"></div>
-  <div class="gmore"><button class="btn b-line" id="gmore" aria-expanded="false">Show all photos</button></div>
 </div></section>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><button class="lx" id="lx" aria-label="Close">×</button><button class="lp" id="lp" aria-label="Previous">‹</button><figure id="lbf"></figure><button class="ln" id="ln" aria-label="Next">›</button></div>
 
@@ -246,7 +243,7 @@ dialog::backdrop{background:#0d2238aa;backdrop-filter:blur(4px)}
 .srv .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:start}
 .srv .photo{position:sticky;top:110px;border-radius:var(--r);overflow:hidden}
 .srv .photo img{width:100%;height:auto}
-.srv .photo .tag{position:absolute;left:16px;bottom:16px;right:16px;background:#fff;border-radius:16px;padding:14px 16px;font-weight:600}
+.srv .photo{background:#fff;border:1px solid var(--line)}.srv .photo img{display:block}.srv .photo .tag{display:block;padding:14px 16px;font-weight:600}
 .svl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:30px}
 .sv{background:#fff;border-radius:18px;padding:24px;border:1px solid var(--line);transition:transform .3s,box-shadow .3s}
 .sv:hover{transform:translateY(-4px);box-shadow:0 24px 40px -28px #0a3d7a88}
@@ -302,7 +299,7 @@ dialog::backdrop{background:#0d2238aa;backdrop-filter:blur(4px)}
 .oc b{display:block}.oc a{color:var(--mute);text-decoration:none}.oc a:hover{color:var(--blue)}
 .vis{margin-top:14px;border-radius:18px;overflow:hidden;position:relative}
 .vis img{width:100%;height:auto}
-.vis span{position:absolute;left:12px;bottom:12px;background:#fff;border-radius:12px;padding:8px 12px;font-weight:600;font-size:14px}
+.vis{background:#fff;border:1px solid var(--line)}.vis img{display:block}.vis span{display:block;padding:10px 14px;font-weight:600;font-size:14px}
 form{background:#fff;border:1px solid var(--line);border-radius:24px;padding:32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;box-shadow:0 40px 70px -50px #0a3d7a;align-self:start;position:sticky;top:100px}
 form h3{grid-column:1/-1;font-size:26px;margin:0}
 form label{display:grid;gap:6px;font-weight:600;font-size:14px}
@@ -401,7 +398,7 @@ const P=[
 P.forEach((p,i)=>p.id=i);
 const T=[['all','All'],['industrial','Industrial'],['commercial','Commercial'],['home','Home'],['waste','Wastewater']];
 $('#tabs').innerHTML=T.map(([k,l],i)=>`<button data-k="${k}" aria-pressed="${i==0}">${l}</button>`).join('');
-$('#pgrid').innerHTML=P.map(p=>`<article class="pc" data-c="${p.c}"><button class="ph${p.real?' real':''}" data-id="${p.id}" aria-label="Details: ${esc(p.n)}"><img src="${p.img}" alt="${esc(p.n)}" loading="lazy">${p.cap?`<span class="cap">${p.cap}</span>`:''}</button><div class="bd"><span class="cat">${p.cat}</span><h3>${esc(p.n)}</h3><p>${esc(p.s)}</p><div class="acts"><button data-id="${p.id}">View details</button><a href="${wa('Hi Shri Balaji Aqua, I want a quote for: '+p.n)}" aria-label="Enquire about ${esc(p.n)} on WhatsApp">${WAI}</a></div></div></article>`).join('');
+$('#pgrid').innerHTML=P.map(p=>`<article class="pc" data-c="${p.c}"><button class="ph${p.real?' real':''}" data-id="${p.id}" aria-label="Details: ${esc(p.n)}"><img src="${p.img}" alt="${esc(p.n)}" loading="lazy"></button><div class="bd"><span class="cat">${p.cat}</span>${p.cap?`<span class="cap">${p.cap}</span>`:''}<h3>${esc(p.n)}</h3><p>${esc(p.s)}</p><div class="acts"><button data-id="${p.id}">View details</button><a href="${wa('Hi Shri Balaji Aqua, I want a quote for: '+p.n)}" aria-label="Enquire about ${esc(p.n)} on WhatsApp">${WAI}</a></div></div></article>`).join('');
 $('#fr').innerHTML=P.map(p=>`<option>${esc(p.n)}</option>`).join('')+'<option>UF / ZLD / wastewater recycling</option><option>Softener salt</option><option>Service or AMC</option><option>Spare parts</option><option>Not sure, need advice</option>';
 
 function filter(k){
@@ -456,9 +453,7 @@ const G=[
  ['photos/service-softener.webp','On-site softener service'],
  ['photos/installation-dig.webp','Installation work in progress']
 ];
-$('#mason').innerHTML=G.map(([s,c,v],i)=>`<button class="gi${i>=12?' extra':''}" data-i="${i}" aria-label="Open: ${c}">${v?`<video src="${s}" poster="photos/plant-video-poster.webp" muted loop playsinline autoplay></video>`:`<img src="${s}" alt="${c}" loading="lazy">`}<figcaption>${c}</figcaption></button>`).join('');
-$('#gmore').addEventListener('click',e=>{const a=$('#mason').classList.toggle('all');e.target.textContent=a?'Show fewer photos':'Show all '+G.length+' photos';e.target.setAttribute('aria-expanded',a);window.ScrollTrigger&&ScrollTrigger.refresh()});
-$('#gmore').textContent='Show all '+G.length+' photos';
+$('#mason').innerHTML=G.map(([s,c,v],i)=>`<button class="gi" data-i="${i}" aria-label="Open: ${c}"><span class="gw" style="display:block">${v?`<video src="${s}" poster="photos/plant-video-poster.webp" muted loop playsinline autoplay></video>`:`<img src="${s}" alt="${c}" loading="lazy">`}</span><figcaption>${c}</figcaption></button>`).join('');
 const lb=$('#lb'),lbf=$('#lbf');let gi=0,lastFocus=null;
 function show(i){gi=(i+G.length)%G.length;const [s,c,v]=G[gi];lbf.innerHTML=(v?`<video src="${s}" controls autoplay muted loop playsinline></video>`:`<img src="${s}" alt="${c}">`)+`<figcaption>${c}</figcaption>`}
 $('#mason').addEventListener('click',e=>{const b=e.target.closest('.gi');if(!b)return;lastFocus=b;show(+b.dataset.i);lb.classList.add('on');$('#lx').focus()});
@@ -504,7 +499,6 @@ else{
   tl.from('.hero .kick,.hero h1,.hero p,.hero .cta,.hero .ticks',{y:40,autoAlpha:0,duration:1.1,stagger:.09})
     .from('.collage .c',{clipPath:'inset(100% 0 0 0 round 22px)',duration:1.3,stagger:.12,ease:'power4.inOut'},.1)
     .from('.float',{y:20,scale:.85,autoAlpha:0,duration:.8,stagger:.12,ease:'back.out(1.8)'},'-=.5');
-  gsap.to('#collage .c1 img',{yPercent:8,scale:1.08,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
   $$('.st [data-n]').forEach(b=>{const n=+b.dataset.n,o={v:0};gsap.to(o,{v:n,duration:1.6,ease:'power2.out',scrollTrigger:{trigger:b,start:'top 92%'},onUpdate:()=>b.textContent=Math.round(o.v)+(o.v>=n?(b.dataset.s||''):'')})});
   up('.head');
   ScrollTrigger.batch('.pc',{start:'top 92%',once:true,onEnter:b=>gsap.from(b,{y:50,autoAlpha:0,duration:.8,stagger:.07,ease:'power3.out',clearProps:'transform,opacity,visibility'})});
